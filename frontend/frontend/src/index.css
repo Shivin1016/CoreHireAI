@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+/* Custom utility classes or overrides can go here */
+body {
+  background-color: #f8fafc; /* light slate background */
+}
