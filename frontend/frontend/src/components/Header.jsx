@@ -52,7 +52,7 @@ const Header = () => {
                 <span className="text-white font-bold text-xl">U</span>
               </div>
               <div className="flex flex-col">
-                <span className="font-bold text-lg text-gray-900 tracking-tight leading-none">HireStop</span>
+                <span className="font-bold text-lg text-gray-900 tracking-tight leading-none">CoreHire AI</span>
                 {isAdmin && <span className="text-[10px] font-black text-blue-600 tracking-widest uppercase">Admin</span>}
               </div>
             </NavLink>

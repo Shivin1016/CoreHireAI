@@ -44,6 +44,9 @@ class ApplicationBase(BaseModel):
     assigned_coding_id: Optional[int] = None
     ats_score: Optional[int] = None
     ats_json: Optional[str] = None
+    interview_status: Optional[str] = None
+    interview_score: Optional[float] = None
+    interview_summary: Optional[str] = None
 
 class ApplicationCreate(ApplicationBase):
     pass
@@ -56,6 +59,9 @@ class ApplicationUpdateAdmin(BaseModel):
     assigned_coding_id: Optional[int] = None
     ats_score: Optional[int] = None
     ats_json: Optional[str] = None
+    interview_status: Optional[str] = None
+    interview_score: Optional[float] = None
+    interview_summary: Optional[str] = None
 
 class ApplicationInDBBase(ApplicationBase):
     id: int

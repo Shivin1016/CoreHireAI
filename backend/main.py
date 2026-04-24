@@ -1,4 +1,9 @@
 from fastapi import FastAPI, Depends, HTTPException, status
+from dotenv import load_dotenv
+import os
+
+# Load environment variables from .env file
+load_dotenv()
 from pydantic import BaseModel
 from auth import create_access_token
 from fastapi.middleware.cors import CORSMiddleware
@@ -7,7 +12,7 @@ import os
 
 import models
 from database import engine
-from routers import jobs, applications, oir, coding, proctoring, ats
+from routers import jobs, applications, oir, coding, proctoring, ats, interview
 
 # Create database tables
 models.Base.metadata.create_all(bind=engine)
@@ -35,6 +40,7 @@ app.include_router(oir.router)
 app.include_router(coding.router)
 app.include_router(proctoring.router)
 app.include_router(ats.router)
+app.include_router(interview.router)
 
 class LoginRequest(BaseModel):
     email: str

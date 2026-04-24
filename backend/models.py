@@ -34,6 +34,9 @@ class Application(Base):
     assigned_coding_id = Column(Integer, ForeignKey("coding_problems.id"), nullable=True)
     ats_score = Column(Integer, nullable=True)
     ats_json = Column(Text, nullable=True) # Stores the full JSON analysis
+    interview_status = Column(String, default="not_scheduled") # not_scheduled, invited, completed
+    interview_score = Column(Float, nullable=True)
+    interview_summary = Column(Text, nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow)
 
     job = relationship("Job", back_populates="applications")

@@ -5,3 +5,16 @@ pydantic[email]
 python-multipart
 PyJWT
 requests
+google-genai
+motor
+langsmith
+python-dotenv
+langchain
+langchain-google-genai
+langchain-community
+langchain-mongodb
+langchain-openai
+motor
+pymongo
+redis
+websockets

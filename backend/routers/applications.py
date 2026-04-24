@@ -174,6 +174,10 @@ def update_application(
     for key, value in update_data.items():
         setattr(db_application, key, value)
 
+    # Automatic interview invitation if shortlisted
+    if update_data.get("status") == "shortlisted":
+        db_application.interview_status = "invited"
+
     db.commit()
     db.refresh(db_application)
     

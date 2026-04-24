@@ -16,6 +16,7 @@ import UserLayout from './components/user/UserLayout';
 import UserOverview from './components/user/UserOverview';
 import UserProfile from './components/user/UserProfile';
 import UserApplications from './components/user/UserApplications';
+import InterviewSession from './components/user/InterviewSession';
 
 import AdminLayout from './components/admin/AdminLayout';
 import AdminOverview from './components/admin/AdminOverview';
@@ -76,6 +77,7 @@ function App() {
                 <Route path="dashboard" element={<UserOverview />} />
                 <Route path="applications" element={<UserApplications />} />
                 <Route path="profile" element={<UserProfile />} />
+                <Route path="interview/:applicationId" element={<InterviewSession />} />
               </Route>
               
               <Route path="/my-applications" element={<Navigate to="/user/applications" replace />} />

@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { applicationsApi } from '../../api/applications';
-import { BrainCircuit, ChevronRight, CheckCircle, Code2, Play } from 'lucide-react';
+import { BrainCircuit, ChevronRight, CheckCircle, Code2, Play, Shield } from 'lucide-react';
 
 const UserApplications = () => {
   const navigate = useNavigate();
@@ -135,6 +135,56 @@ const UserApplications = () => {
                     <button onClick={() => navigate(`/coding-round/${prob.id}`)} className="flex items-center justify-between w-full bg-white text-indigo-800 hover:bg-indigo-50 px-6 py-4 rounded-2xl transition-all group shadow-lg">
                         <span className="font-black text-sm">START CHALLENGE</span>
                         <div className="w-8 h-8 bg-indigo-100 rounded-full flex items-center justify-center group-hover:bg-indigo-200 transition-colors">
+                          <Play size={14} className="ml-1" />
+                        </div>
+                    </button>
+                  ) : (
+                    <div className="flex items-center justify-center w-full bg-black/20 px-6 py-4 rounded-2xl gap-2 text-sm font-black tracking-widest border border-white/10 backdrop-blur-sm">
+                        <CheckCircle size={18} className="text-green-400" /> COMPLETED
+                    </div>
+                  )}
+                </div>
+            </div>
+            );
+        })}
+
+        {/* Interview Round */}
+        {applications?.filter(app => app.status === 'shortlisted' || app.interview_status !== 'not_scheduled').map(app => {
+            const isCompleted = app.interview_status === 'completed';
+            const isLocked = app.status !== 'shortlisted' && app.interview_status === 'not_scheduled';
+            
+            return (
+            <div key={`interview-${app.id}`} className={`rounded-3xl p-8 text-white shadow-xl relative overflow-hidden transition-all duration-300 ${isCompleted ? 'bg-slate-700' : isLocked ? 'bg-slate-200' : 'bg-gradient-to-br from-green-600 to-teal-700'}`}>
+                {/* Background decoration */}
+                {!isLocked && <div className="absolute -right-6 -top-6 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>}
+                
+                <div className="flex items-center gap-3 mb-6 relative z-10">
+                  <div className={`w-12 h-12 rounded-2xl flex items-center justify-center backdrop-blur-md ${isLocked ? 'bg-slate-300' : 'bg-white/20'}`}>
+                    <Shield size={24} className={isLocked ? 'text-slate-400' : 'text-white'} />
+                  </div>
+                  <div>
+                    <h3 className={`font-black tracking-widest text-[10px] uppercase ${isLocked ? 'text-slate-400' : 'text-green-100'}`}>Round 3</h3>
+                    <p className={`font-bold text-lg ${isLocked ? 'text-slate-500' : 'text-white'}`}>AI Interview</p>
+                  </div>
+                </div>
+                
+                <div className="mb-8 relative z-10">
+                    <p className={`text-2xl font-black mb-1 ${isLocked ? 'text-slate-500' : 'text-white'}`}>Live SSB Session</p>
+                    <p className={`text-sm ${isLocked ? 'text-slate-400' : 'text-green-100 opacity-90'}`}>
+                      {isLocked ? 'Previous rounds are currently under review.' : 
+                       isCompleted ? 'You have completed this round.' : 'You have been invited for a live interview!'}
+                    </p>
+                </div>
+                
+                <div className="relative z-10">
+                  {isLocked ? (
+                    <div className="flex items-center justify-center w-full bg-slate-300/50 px-6 py-4 rounded-2xl gap-2 text-[10px] font-black tracking-widest text-slate-500 border border-slate-300">
+                       LOCKED UNTIL SHORTLIST
+                    </div>
+                  ) : !isCompleted ? (
+                    <button onClick={() => navigate(`/user/interview/${app.id}`)} className="flex items-center justify-between w-full bg-white text-green-700 hover:bg-green-50 px-6 py-4 rounded-2xl transition-all group shadow-lg">
+                        <span className="font-black text-sm">JOIN INTERVIEW</span>
+                        <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center group-hover:bg-green-200 transition-colors">
                           <Play size={14} className="ml-1" />
                         </div>
                     </button>
